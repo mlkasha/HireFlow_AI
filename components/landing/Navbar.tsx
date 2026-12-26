@@ -14,7 +14,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-border-subtle">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <div className="px-6 py-4 flex items-center justify-between gap-4">
         <Link href="/" className="inline-flex items-center gap-2.5 shrink-0">
           <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-midnight-navy shadow-sm">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
