@@ -24,3 +24,8 @@
   --color-error-bg: #FEE2E2;
   --color-on-error-bg: #991B1B;
 }
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
