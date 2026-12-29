@@ -482,85 +482,52 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
             </article>
           </motion.div>
 
-          {/* Card 2: Live Agent Activity Log */}
+          {/* Card 2: Real-Time Screening Progress */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             whileHover={{ y: -6, scale: 1.01 }}
             transition={{
-              opacity: { duration: 0.55, delay: 0.18, ease: "easeOut" },
+              opacity: { duration: 0.55, delay: 0.15, ease: "easeOut" },
               y: { type: "spring", stiffness: 300, damping: 24 },
               scale: { type: "spring", stiffness: 300, damping: 24 },
             }}
             className="rounded-[28px] border border-border-subtle/75 bg-surface-alt/55 p-2.5 transition-colors duration-300 hover:border-royal-blue/35 hover:shadow-[0_20px_44px_-24px_rgba(15,23,42,0.22)]"
           >
-            <article className="h-full rounded-[22px] border border-border-subtle/70 bg-surface p-6 sm:p-7 flex flex-col justify-between gap-7">
-              <div>
+            <article className="h-full rounded-[22px] border border-border-subtle/70 bg-surface p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div className="flex flex-col gap-2">
                 <h3 className="text-[20px] font-bold tracking-tight text-on-surface">
-                  Live Agent Activity Log
+                  Real-Time Screening Progress
                 </h3>
-                <p className="mt-2 text-[13.5px] leading-[1.58] text-on-surface-muted">
-                  Full observability into every autonomous tool call—watch the
-                  agent evaluate criteria in real time.
+                <p className="text-[13.5px] leading-[1.58] text-on-surface-muted">
+                  Stay informed at every step as your AI assistant evaluates
+                  resumes and prepares schedules transparently.
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-midnight-navy p-4 sm:p-5 text-white shadow-inner">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-                  <div className="inline-flex items-center gap-2 text-[12px] font-mono text-white/80">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="4" width="18" height="16" rx="2" />
-                      <path d="m7 9 3 3-3 3" />
-                      <path d="M13 15h4" />
-                    </svg>
-                    <span>agent-trace.log</span>
-                  </div>
-                  <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-primary-accent">
-                    <motion.span
-                      animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }}
-                      transition={{
-                        duration: 1.6,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      className="h-2 w-2 rounded-full bg-primary-accent"
-                    />
-                    <span>Active</span>
-                  </div>
-                </div>
-
-                <div className="mt-3.5 space-y-2 font-mono text-[11.5px] sm:text-[12.5px] leading-relaxed overflow-x-auto">
-                  {AGENT_LOGS.map((entry, index) => (
-                    <motion.div
-                      key={entry.line}
-                      initial={{ opacity: 0, x: -12 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{
-                        duration: 0.4,
-                        delay: 0.3 + index * 0.18,
-                        ease: "easeOut",
-                      }}
-                      className="whitespace-nowrap"
-                    >
-                      <span className="text-white/40 mr-2.5">{entry.line}</span>
-                      <span className="text-white/90">{entry.fn}</span>
-                      <span className="text-primary-accent">{entry.arg}</span>
-                      <span className="text-white/90">{entry.rest}</span>
-                    </motion.div>
-                  ))}
-                </div>
+              <div className="rounded-2xl border border-border-subtle/80 bg-surface-alt/60 p-4 flex flex-col gap-2.5 text-sm">
+                {[
+                  "Job criteria & required skills matched",
+                  "3 CVs ranked & skill gaps identified",
+                  "Available Google Calendar slots checked",
+                ].map((step, index) => (
+                  <motion.div
+                    key={step}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    whileHover={{ x: 4 }}
+                    transition={{
+                      opacity: { duration: 0.4, delay: 0.2 + index * 0.12 },
+                      x: { type: "spring", stiffness: 350, damping: 24 },
+                    }}
+                    className="flex items-center gap-2.5 bg-surface border border-border-subtle/70 rounded-xl px-3.5 py-2.5 transition-colors duration-200 hover:border-royal-blue/40 hover:bg-[#F9FCFF]"
+                  >
+                    <span className="text-on-success-bg font-bold">✓</span>
+                    <span className="text-on-surface text-[13px]">{step}</span>
+                  </motion.div>
+                ))}
               </div>
             </article>
           </motion.div>
