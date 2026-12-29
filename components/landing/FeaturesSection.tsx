@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import type { ModalMode } from "@/components/landing/Navbar";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,7 +58,7 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
 
     return () => ctx.revert();
   }, []);
-  
+
   return (
     <>
       {/* 4-Card Feature Bento Row */}
@@ -67,35 +68,27 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Card 1: Batch CV Screening */}
-          <article className="group flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-all hover:border-royal-blue/35 hover:shadow-[0_14px_32px_-20px_rgba(15,23,42,0.18)]">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-accent text-royal-blue-deep">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <path d="M14 2v6h6" />
-                <path d="M12 18v-6" />
-                <path d="m9.5 14.5 2.5-2.5 2.5 2.5" />
-              </svg>
-            </div>
-            <div className="mt-8">
-              <h2 className="text-[17px] font-bold tracking-tight text-on-surface">
-                Batch CV Screening
-              </h2>
-              <p className="mt-2 text-[13.5px] leading-[1.55] text-on-surface-muted">
-                Upload multiple PDF CVs and extract structured insights in
-                seconds.
-              </p>
-            </div>
-          </article>
+          <motion.article
+          whileHover={{ y: -8, scale: 1.02 }}
+          whileTap={{ scale: 0.99 }}
+          transition={{ type: "spring", stiffness: 320, damping: 22 }}
+          className="step-card group relative overflow-hidden rounded-3xl border border-border-subtle bg-surface p-6 transition-colors duration-300 hover:border-midnight-navy hover:bg-midnight-navy hover:shadow-xl cursor-pointer"
+        >
+          {/* Contoh Ikon / Nomor Langkah: ikut berubah warna & membesar saat kartu di-hover */}
+          <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-alt text-midnight-navy transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
+            {/* Ikon / nomor langkah kamu di sini */}
+          </div>
+
+          {/* Judul Kartu: berubah jadi putih saat kartu di-hover */}
+          <h3 className="text-lg font-bold text-on-surface transition-colors duration-300 group-hover:text-white">
+            Judul Fitur
+          </h3>
+
+          {/* Deskripsi Kartu: berubah jadi putih transparan saat kartu di-hover */}
+          <p className="mt-2 text-sm leading-relaxed text-on-surface-muted transition-colors duration-300 group-hover:text-white/80">
+            Deskripsi singkat fitur kamu di sini.
+          </p>
+        </motion.article>
 
           {/* Card 2: Explainable Scoring */}
           <article className="group flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-all hover:border-royal-blue/35 hover:shadow-[0_14px_32px_-20px_rgba(15,23,42,0.18)]">
