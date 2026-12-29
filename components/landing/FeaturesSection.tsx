@@ -1,5 +1,9 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
 import type { ModalMode } from "@/components/landing/Navbar";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface FeaturesSectionProps {
   onOpenModal?: (mode: ModalMode) => void;
@@ -33,6 +37,27 @@ const AGENT_LOGS = [
 ];
 
 export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".step-card", {
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#how-it-works",
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+  
   return (
     <>
       {/* 4-Card Feature Bento Row */}
