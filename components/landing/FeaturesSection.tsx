@@ -69,30 +69,48 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Card 1: Batch CV Screening */}
           <motion.article
-          whileHover={{ y: -8, scale: 1.02 }}
-          whileTap={{ scale: 0.99 }}
-          transition={{ type: "spring", stiffness: 320, damping: 22 }}
-          className="step-card group relative overflow-hidden rounded-3xl border border-border-subtle bg-surface p-6 transition-colors duration-300 hover:border-midnight-navy hover:bg-midnight-navy hover:shadow-xl cursor-pointer"
-        >
-          {/* Contoh Ikon / Nomor Langkah: ikut berubah warna & membesar saat kartu di-hover */}
-          <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-alt text-midnight-navy transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
-            {/* Ikon / nomor langkah kamu di sini */}
-          </div>
-
-          {/* Judul Kartu: berubah jadi putih saat kartu di-hover */}
-          <h3 className="text-lg font-bold text-on-surface transition-colors duration-300 group-hover:text-white">
-            Judul Fitur
-          </h3>
-
-          {/* Deskripsi Kartu: berubah jadi putih transparan saat kartu di-hover */}
-          <p className="mt-2 text-sm leading-relaxed text-on-surface-muted transition-colors duration-300 group-hover:text-white/80">
-            Deskripsi singkat fitur kamu di sini.
-          </p>
-        </motion.article>
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+            className="group flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-colors duration-300 hover:border-midnight-navy hover:bg-midnight-navy hover:shadow-[0_18px_40px_-22px_rgba(15,23,42,0.55)] cursor-pointer"
+          >
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-accent text-royal-blue-deep transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <path d="M12 18v-6" />
+                <path d="m9.5 14.5 2.5-2.5 2.5 2.5" />
+              </svg>
+            </div>
+            <div className="mt-8">
+              <h2 className="text-[17px] font-bold tracking-tight text-on-surface transition-colors duration-300 group-hover:text-white">
+                Batch CV Screening
+              </h2>
+              <p className="mt-2 text-[13.5px] leading-[1.55] text-on-surface-muted transition-colors duration-300 group-hover:text-white/80">
+                Upload multiple PDF CVs and extract structured insights in
+                seconds.
+              </p>
+            </div>
+          </motion.article>
 
           {/* Card 2: Explainable Scoring */}
-          <article className="group flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-all hover:border-royal-blue/35 hover:shadow-[0_14px_32px_-20px_rgba(15,23,42,0.18)]">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-accent text-royal-blue-deep">
+          <motion.article
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+            className="group flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-colors duration-300 hover:border-midnight-navy hover:bg-midnight-navy hover:shadow-[0_18px_40px_-22px_rgba(15,23,42,0.55)] cursor-pointer"
+          >
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-accent text-royal-blue-deep transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
               <svg
                 width="20"
                 height="20"
@@ -111,35 +129,43 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
               </svg>
             </div>
             <div className="mt-8">
-              <h2 className="text-[17px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[17px] font-bold tracking-tight text-on-surface transition-colors duration-300 group-hover:text-white">
                 Explainable Scoring
               </h2>
-              <p className="mt-2 text-[13.5px] leading-[1.55] text-on-surface-muted">
+              <p className="mt-2 text-[13.5px] leading-[1.55] text-on-surface-muted transition-colors duration-300 group-hover:text-white/80">
                 Transparent match scores with clear skill-gap breakdown, no
                 black box.
               </p>
             </div>
-          </article>
+          </motion.article>
 
-          {/* Card 3: Human-in-the-Loop (Dark Featured Card) */}
-          <article
+          {/* Card 3: Human-in-the-Loop */}
+          <motion.article
             id="human-in-the-loop"
-            className="scroll-mt-24 flex flex-col justify-between rounded-[24px] bg-midnight-navy text-on-midnight-navy p-6 lg:p-7 min-h-[214px] shadow-[0_18px_40px_-22px_rgba(15,23,42,0.55)]"
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+            className="group scroll-mt-24 flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-colors duration-300 hover:border-midnight-navy hover:bg-midnight-navy hover:shadow-[0_18px_40px_-22px_rgba(15,23,42,0.55)] cursor-pointer"
           >
             <div className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-primary-accent shrink-0" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-white/90">
+              <span className="h-2.5 w-2.5 rounded-full bg-royal-blue-deep transition-colors duration-300 group-hover:bg-primary-accent shrink-0" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-royal-blue-deep transition-colors duration-300 group-hover:text-white/90">
                 Human-in-the-Loop
               </span>
             </div>
-            <p className="mt-8 text-[20px] lg:text-[21px] font-semibold leading-[1.28] tracking-[-0.02em] text-white">
+            <p className="mt-8 text-[20px] lg:text-[21px] font-semibold leading-[1.28] tracking-[-0.02em] text-on-surface transition-colors duration-300 group-hover:text-white">
               Where autonomous AI meets human judgment.
             </p>
-          </article>
+          </motion.article>
 
           {/* Card 4: 1-Click Calendar Sync */}
-          <article className="group flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-all hover:border-royal-blue/35 hover:shadow-[0_14px_32px_-20px_rgba(15,23,42,0.18)]">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-accent text-royal-blue-deep">
+          <motion.article
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+            className="group flex flex-col justify-between rounded-[24px] border border-border-subtle/80 bg-surface p-6 lg:p-7 min-h-[214px] transition-colors duration-300 hover:border-midnight-navy hover:bg-midnight-navy hover:shadow-[0_18px_40px_-22px_rgba(15,23,42,0.55)] cursor-pointer"
+          >
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-accent text-royal-blue-deep transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
               <svg
                 width="20"
                 height="20"
@@ -163,15 +189,15 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
               </svg>
             </div>
             <div className="mt-8">
-              <h2 className="text-[17px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[17px] font-bold tracking-tight text-on-surface transition-colors duration-300 group-hover:text-white">
                 1-Click Calendar Sync
               </h2>
-              <p className="mt-2 text-[13.5px] leading-[1.55] text-on-surface-muted">
+              <p className="mt-2 text-[13.5px] leading-[1.55] text-on-surface-muted transition-colors duration-300 group-hover:text-white/80">
                 Auto-check HR availability and send Google Meet invites after
                 approval.
               </p>
             </div>
-          </article>
+          </motion.article>
         </div>
       </section>
 
@@ -180,7 +206,13 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
         id="how-it-works"
         className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-24"
       >
-        <div className="text-center max-w-2xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="text-center max-w-2xl mx-auto"
+        >
           <p className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-royal-blue-deep">
             How It Works
           </p>
@@ -189,13 +221,25 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
             <br />
             Human Control.
           </h2>
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Step 01 */}
-          <article className="rounded-[24px] border border-border-subtle/80 bg-surface p-6 flex flex-col min-h-[250px] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <motion.article
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{
+              opacity: { duration: 0.5, delay: 0.05, ease: "easeOut" },
+              y: { type: "spring", stiffness: 320, damping: 24 },
+              scale: { type: "spring", stiffness: 320, damping: 22 },
+            }}
+            className="group rounded-[24px] border border-border-subtle/80 bg-surface p-6 flex flex-col min-h-[250px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors duration-300 hover:border-primary-accent hover:bg-[#F9FFE0] hover:shadow-[0_18px_36px_-20px_rgba(15,23,42,0.22)] cursor-pointer"
+          >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex rounded-full bg-sky-accent px-3 py-1 text-[11px] font-bold text-royal-blue-deep">
+              <span className="inline-flex rounded-full bg-sky-accent px-3 py-1 text-[11px] font-bold text-royal-blue-deep transition-colors duration-300 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
                 Step 01
               </span>
               <svg
@@ -207,7 +251,7 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
                 strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-royal-blue-deep shrink-0"
+                className="text-royal-blue-deep transition-colors duration-300 group-hover:text-on-surface shrink-0"
                 aria-hidden="true"
               >
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -223,12 +267,24 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
               HR selects a job role and uploads candidate PDFs (or loads instant
               dummy CVs).
             </p>
-          </article>
+          </motion.article>
 
           {/* Step 02 */}
-          <article className="rounded-[24px] border border-sky-200/90 bg-[#F0F8FF] p-6 flex flex-col min-h-[250px]">
+          <motion.article
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{
+              opacity: { duration: 0.5, delay: 0.15, ease: "easeOut" },
+              y: { type: "spring", stiffness: 320, damping: 24 },
+              scale: { type: "spring", stiffness: 320, damping: 22 },
+            }}
+            className="group rounded-[24px] border border-border-subtle/80 bg-surface p-6 flex flex-col min-h-[250px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors duration-300 hover:border-primary-accent hover:bg-[#F9FFE0] hover:shadow-[0_18px_36px_-20px_rgba(15,23,42,0.22)] cursor-pointer"
+          >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex rounded-full bg-surface px-3 py-1 text-[11px] font-bold text-royal-blue-deep shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <span className="inline-flex rounded-full bg-sky-accent px-3 py-1 text-[11px] font-bold text-royal-blue-deep transition-colors duration-300 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
                 Step 02
               </span>
               <svg
@@ -240,7 +296,7 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
                 strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-royal-blue-deep shrink-0"
+                className="text-royal-blue-deep transition-colors duration-300 group-hover:text-on-surface shrink-0"
                 aria-hidden="true"
               >
                 <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
@@ -255,12 +311,24 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
               AI agent queries job requirements, scores every CV, highlights
               skill gaps, and generates tailored interview questions.
             </p>
-          </article>
+          </motion.article>
 
           {/* Step 03 */}
-          <article className="rounded-[24px] border-2 border-primary-accent bg-[#F9FFE0] p-6 flex flex-col min-h-[250px] shadow-[0_12px_30px_-20px_rgba(15,23,42,0.18)]">
+          <motion.article
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{
+              opacity: { duration: 0.5, delay: 0.25, ease: "easeOut" },
+              y: { type: "spring", stiffness: 320, damping: 24 },
+              scale: { type: "spring", stiffness: 320, damping: 22 },
+            }}
+            className="group rounded-[24px] border border-border-subtle/80 bg-surface p-6 flex flex-col min-h-[250px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors duration-300 hover:border-primary-accent hover:bg-[#F9FFE0] hover:shadow-[0_18px_36px_-20px_rgba(15,23,42,0.22)] cursor-pointer"
+          >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex rounded-full bg-primary-accent px-3 py-1 text-[11px] font-bold text-on-primary-accent">
+              <span className="inline-flex rounded-full bg-sky-accent px-3 py-1 text-[11px] font-bold text-royal-blue-deep transition-colors duration-300 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
                 Step 03
               </span>
               <svg
@@ -272,7 +340,7 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
                 strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-on-surface shrink-0"
+                className="text-royal-blue-deep transition-colors duration-300 group-hover:text-on-surface shrink-0"
                 aria-hidden="true"
               >
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -287,12 +355,24 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
               or email drafts, and clicks{" "}
               <strong className="font-bold text-on-surface">Approve</strong>.
             </p>
-          </article>
+          </motion.article>
 
           {/* Step 04 */}
-          <article className="rounded-[24px] border border-border-subtle/80 bg-surface p-6 flex flex-col min-h-[250px] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <motion.article
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -8, scale: 1.02 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{
+              opacity: { duration: 0.5, delay: 0.35, ease: "easeOut" },
+              y: { type: "spring", stiffness: 320, damping: 24 },
+              scale: { type: "spring", stiffness: 320, damping: 22 },
+            }}
+            className="group rounded-[24px] border border-border-subtle/80 bg-surface p-6 flex flex-col min-h-[250px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors duration-300 hover:border-primary-accent hover:bg-[#F9FFE0] hover:shadow-[0_18px_36px_-20px_rgba(15,23,42,0.22)] cursor-pointer"
+          >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex rounded-full bg-sky-accent px-3 py-1 text-[11px] font-bold text-royal-blue-deep">
+              <span className="inline-flex rounded-full bg-sky-accent px-3 py-1 text-[11px] font-bold text-royal-blue-deep transition-colors duration-300 group-hover:bg-primary-accent group-hover:text-on-primary-accent">
                 Step 04
               </span>
               <svg
@@ -304,7 +384,7 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
                 strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-royal-blue-deep shrink-0"
+                className="text-royal-blue-deep transition-colors duration-300 group-hover:text-on-surface shrink-0"
                 aria-hidden="true"
               >
                 <rect x="3" y="5" width="18" height="16" rx="3" />
@@ -321,16 +401,22 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
               Upon approval, the agent automatically books Google Calendar +
               Meet links and sends candidate email invitations.
             </p>
-          </article>
+          </motion.article>
         </div>
       </section>
 
-      {/* Core Capabilities (2x2 Grid) */}
+      {/* Core Capabilities (2-Card Grid) */}
       <section
         id="core-capabilities"
         className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-24"
       >
-        <div className="max-w-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="max-w-xl"
+        >
           <p className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-royal-blue-deep">
             Core Capabilities
           </p>
@@ -339,100 +425,22 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
             <br />
             without the complexity.
           </h2>
-        </div>
+        </motion.div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* Card 1: Explainable AI & Skill Gap */}
-          <div className="rounded-[28px] border border-border-subtle/75 bg-surface-alt/55 p-2.5">
-            <article className="h-full rounded-[22px] border border-border-subtle/70 bg-surface p-6 sm:p-7 flex flex-col justify-between gap-8">
-              <div>
-                <h3 className="text-[20px] font-bold tracking-tight text-on-surface">
-                  Explainable AI &amp; Skill Gap
-                </h3>
-                <p className="mt-2 text-[13.5px] leading-[1.58] text-on-surface-muted">
-                  See exactly why a candidate matches your role and which skills
-                  need probing before the first call.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-border-subtle/80 bg-surface-alt/40 p-4 sm:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-midnight-navy text-[12px] font-bold text-white shrink-0">
-                      AR
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[13.5px] font-bold text-on-surface leading-tight">
-                        Aulia Rahman
-                      </p>
-                      <p className="text-[12px] text-on-surface-muted leading-tight mt-0.5">
-                        Senior Frontend Engineer
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-sky-accent px-3 py-1 text-[11.5px] font-bold text-on-surface whitespace-nowrap">
-                    Match Score: 88%
-                  </span>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-3 py-1 text-[11.5px] font-semibold text-on-success-bg">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m5 12 5 5L20 7" />
-                    </svg>
-                    TypeScript
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-3 py-1 text-[11.5px] font-semibold text-on-success-bg">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m5 12 5 5L20 7" />
-                    </svg>
-                    Next.js
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-bg px-3 py-1 text-[11.5px] font-semibold text-on-warning-bg">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z" />
-                      <path d="M12 9v4" />
-                      <path d="M12 17h.01" />
-                    </svg>
-                    Unit Testing
-                  </span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          {/* Card 2: Auto-Generated Interview Guide */}
-          <div className="rounded-[28px] border border-border-subtle/75 bg-surface-alt/55 p-2.5">
+          {/* Card 1: Auto-Generated Interview Guide */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -6, scale: 1.01 }}
+            transition={{
+              opacity: { duration: 0.55, delay: 0.05, ease: "easeOut" },
+              y: { type: "spring", stiffness: 300, damping: 24 },
+              scale: { type: "spring", stiffness: 300, damping: 24 },
+            }}
+            className="rounded-[28px] border border-border-subtle/75 bg-surface-alt/55 p-2.5 transition-colors duration-300 hover:border-royal-blue/35 hover:shadow-[0_20px_44px_-24px_rgba(15,23,42,0.22)]"
+          >
             <article className="h-full rounded-[22px] border border-border-subtle/70 bg-surface p-6 sm:p-7 flex flex-col">
               <h3 className="text-[20px] font-bold tracking-tight text-on-surface">
                 Auto-Generated Interview Guide
@@ -453,21 +461,40 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
                 </div>
 
                 <ol className="mt-3.5 space-y-2.5">
-                  {INTERVIEW_PROMPTS.map((prompt) => (
-                    <li
+                  {INTERVIEW_PROMPTS.map((prompt, index) => (
+                    <motion.li
                       key={prompt}
-                      className="rounded-xl border border-border-subtle/70 bg-surface px-4 py-3 text-[13px] leading-[1.5] text-on-surface"
+                      initial={{ opacity: 0, x: -16 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      whileHover={{ x: 4 }}
+                      transition={{
+                        opacity: { duration: 0.4, delay: 0.2 + index * 0.12 },
+                        x: { type: "spring", stiffness: 350, damping: 24 },
+                      }}
+                      className="rounded-xl border border-border-subtle/70 bg-surface px-4 py-3 text-[13px] leading-[1.5] text-on-surface transition-colors duration-200 hover:border-royal-blue/40 hover:bg-[#F9FCFF]"
                     >
                       {prompt}
-                    </li>
+                    </motion.li>
                   ))}
                 </ol>
               </div>
             </article>
-          </div>
+          </motion.div>
 
-          {/* Card 3: Live Agent Activity Log */}
-          <div className="rounded-[28px] border border-border-subtle/75 bg-surface-alt/55 p-2.5">
+          {/* Card 2: Live Agent Activity Log */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -6, scale: 1.01 }}
+            transition={{
+              opacity: { duration: 0.55, delay: 0.18, ease: "easeOut" },
+              y: { type: "spring", stiffness: 300, damping: 24 },
+              scale: { type: "spring", stiffness: 300, damping: 24 },
+            }}
+            className="rounded-[28px] border border-border-subtle/75 bg-surface-alt/55 p-2.5 transition-colors duration-300 hover:border-royal-blue/35 hover:shadow-[0_20px_44px_-24px_rgba(15,23,42,0.22)]"
+          >
             <article className="h-full rounded-[22px] border border-border-subtle/70 bg-surface p-6 sm:p-7 flex flex-col justify-between gap-7">
               <div>
                 <h3 className="text-[20px] font-bold tracking-tight text-on-surface">
@@ -500,117 +527,43 @@ export default function FeaturesSection({ onOpenModal }: FeaturesSectionProps) {
                     <span>agent-trace.log</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-primary-accent">
-                    <span className="h-2 w-2 rounded-full bg-primary-accent" />
+                    <motion.span
+                      animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }}
+                      transition={{
+                        duration: 1.6,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="h-2 w-2 rounded-full bg-primary-accent"
+                    />
                     <span>Active</span>
                   </div>
                 </div>
 
                 <div className="mt-3.5 space-y-2 font-mono text-[11.5px] sm:text-[12.5px] leading-relaxed overflow-x-auto">
-                  {AGENT_LOGS.map((entry) => (
-                    <div key={entry.line} className="whitespace-nowrap">
+                  {AGENT_LOGS.map((entry, index) => (
+                    <motion.div
+                      key={entry.line}
+                      initial={{ opacity: 0, x: -12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: 0.3 + index * 0.18,
+                        ease: "easeOut",
+                      }}
+                      className="whitespace-nowrap"
+                    >
                       <span className="text-white/40 mr-2.5">{entry.line}</span>
                       <span className="text-white/90">{entry.fn}</span>
                       <span className="text-primary-accent">{entry.arg}</span>
                       <span className="text-white/90">{entry.rest}</span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>
             </article>
-          </div>
-
-          {/* Card 4: Safe Approval Gate */}
-          <div className="rounded-[28px] border border-border-subtle/75 bg-surface-alt/55 p-2.5">
-            <article className="h-full rounded-[22px] border border-border-subtle/70 bg-surface p-6 sm:p-7 flex flex-col justify-between gap-7">
-              <div>
-                <h3 className="text-[20px] font-bold tracking-tight text-on-surface">
-                  Safe Approval Gate
-                </h3>
-                <p className="mt-2 text-[13.5px] leading-[1.58] text-on-surface-muted">
-                  Zero unapproved emails or calendar invites. Review the exact
-                  slot and message before anything goes out.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-border-subtle/80 bg-surface-alt/40 p-4 space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="flex items-center gap-3 rounded-xl border border-border-subtle/80 bg-surface px-3.5 py-3">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-royal-blue-deep shrink-0"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7v5l3 2" />
-                    </svg>
-                    <div className="min-w-0">
-                      <p className="text-[11px] text-on-surface-muted leading-tight">
-                        Google Calendar
-                      </p>
-                      <p className="text-[12.5px] font-bold text-on-surface leading-tight mt-0.5">
-                        Thu, 10:00 AM
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3 rounded-xl border border-border-subtle/80 bg-surface px-3.5 py-3">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-royal-blue-deep shrink-0"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="m3 7 9 6 9-6" />
-                    </svg>
-                    <div className="min-w-0">
-                      <p className="text-[11px] text-on-surface-muted leading-tight">
-                        Email Draft
-                      </p>
-                      <p className="text-[12.5px] font-bold text-on-surface leading-tight mt-0.5 truncate">
-                        Interview Invite Ready
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenModal?.("demo")}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary-accent text-on-primary-accent py-2.5 px-4 text-[13px] font-bold hover:scale-[1.01] active:scale-[0.99] transition-transform cursor-pointer"
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="m8.5 12.2 2.3 2.3 4.7-4.8" />
-                  </svg>
-                  <span>Approve &amp; Schedule Interview</span>
-                </button>
-              </div>
-            </article>
-          </div>
+          </motion.div>
         </div>
       </section>
     </>

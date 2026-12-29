@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import type { ModalMode } from "@/components/landing/Navbar";
 
 interface MetricsAndFooterProps {
@@ -50,10 +51,20 @@ export default function MetricsAndFooter({
       >
         {/* 4 Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {METRICS.map((metric) => (
-            <article
+          {METRICS.map((metric, index) => (
+            <motion.article
               key={metric.value}
-              className={`rounded-[24px] p-7 flex flex-col justify-between min-h-[158px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${metric.cardClass}`}
+              initial={{ opacity: 0, x: -36 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              whileHover={{ y: -6, scale: 1.02 }}
+              transition={{
+                opacity: { duration: 0.45, delay: index * 0.12, ease: "easeOut" },
+                x: { duration: 0.5, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] },
+                y: { type: "spring", stiffness: 320, damping: 22 },
+                scale: { type: "spring", stiffness: 320, damping: 22 },
+              }}
+              className={`rounded-[24px] p-7 flex flex-col justify-between min-h-[158px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] cursor-pointer ${metric.cardClass}`}
             >
               <div className="text-[2.1rem] sm:text-[2.3rem] font-extrabold leading-none tracking-[-0.03em]">
                 {metric.value}
@@ -63,7 +74,7 @@ export default function MetricsAndFooter({
               >
                 {metric.label}
               </p>
-            </article>
+            </motion.article>
           ))}
         </div>
 
