@@ -6,7 +6,7 @@ import Navbar, { type ModalMode } from "@/components/landing/Navbar";
 import HeroSection from "@/components/landing/HeroSection";
 import FeaturesSection from "@/components/landing/FeaturesSection";
 import MetricsAndFooter from "@/components/landing/MetricsAndFooter";
-import DemoModal from "@/components/landing/DemoModal";
+import AuthModal from "@/components/landing/AuthModal";
 
 export default function LandingPage() {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
@@ -20,7 +20,7 @@ export default function LandingPage() {
           <FeaturesSection onOpenModal={setModalMode} />
           <MetricsAndFooter onOpenModal={setModalMode} />
         </main>
-        <DemoModal
+        <AuthModal
           mode={modalMode}
           onClose={() => setModalMode(null)}
           onSwitchMode={setModalMode}

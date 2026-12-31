@@ -4,20 +4,23 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { ModalMode } from "@/components/landing/Navbar";
 
-interface DemoModalProps {
+interface AuthModalProps {
   mode: ModalMode;
   onClose: () => void;
   onSwitchMode: (mode: ModalMode) => void;
 }
 
-export default function DemoModal({
+export default function AuthModal({
   mode,
   onClose,
   onSwitchMode,
-}: DemoModalProps) {
+}: AuthModalProps) {
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("Product Manager");
+  const [password, setPassword] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  const isSignUp = mode === "demo";
 
   const handleClose = () => {
     setSubmitted(false);
@@ -43,6 +46,11 @@ export default function DemoModal({
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setSubmitted(true);
+  };
+
+  const handleDemoAccount = () => {
+    setEmail("demo@hireflow.ai");
     setSubmitted(true);
   };
 
@@ -133,23 +141,13 @@ export default function DemoModal({
                   onClick={() => handleSwitchMode("demo")}
                   className="mt-5 w-full rounded-full bg-primary-accent py-2.5 text-sm font-bold text-on-primary-accent hover:scale-[1.01] transition-transform cursor-pointer"
                 >
-                  Try Interactive Demo Free →
+                  Create Free Account →
                 </button>
               </div>
             ) : (
               <div>
+                {/* Tab Switcher: Log In & Sign Up */}
                 <div className="inline-flex rounded-full bg-surface-alt border border-border-subtle p-1">
-                  <button
-                    type="button"
-                    onClick={() => handleSwitchMode("demo")}
-                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                      mode === "demo"
-                        ? "bg-midnight-navy text-white"
-                        : "text-on-surface-muted hover:text-on-surface"
-                    }`}
-                  >
-                    Try Free Demo
-                  </button>
                   <button
                     type="button"
                     onClick={() => handleSwitchMode("login")}
@@ -161,33 +159,42 @@ export default function DemoModal({
                   >
                     Log In
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchMode("demo")}
+                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                      isSignUp
+                        ? "bg-midnight-navy text-white"
+                        : "text-on-surface-muted hover:text-on-surface"
+                    }`}
+                  >
+                    Sign Up
+                  </button>
                 </div>
 
                 <h2
                   id="modal-title"
                   className="mt-4 text-xl font-extrabold tracking-tight text-on-surface"
                 >
-                  {mode === "demo"
-                    ? "Start your free HR demo"
+                  {isSignUp
+                    ? "Create your HR account"
                     : "Welcome back to HireFlow AI"}
                 </h2>
                 <p className="mt-1.5 text-sm text-on-surface-muted">
-                  {mode === "demo"
-                    ? "Preview batch CV screening and explainable scoring in under two minutes."
+                  {isSignUp
+                    ? "Start screening CVs with explainable AI and one-click approvals."
                     : "Sign in to review candidate rankings and pending interview approvals."}
                 </p>
 
                 {submitted ? (
                   <div className="mt-5 rounded-2xl border border-emerald-200 bg-success-bg p-4 text-on-success-bg">
                     <p className="text-sm font-bold">
-                      {mode === "demo"
-                        ? "Demo workspace ready!"
+                      {isSignUp
+                        ? "Account request recorded!"
                         : "Sign-in request recorded"}
                     </p>
                     <p className="mt-1 text-xs leading-relaxed">
-                      {mode === "demo"
-                        ? `Sample screening for "${role}" would be sent to ${email}. (UI preview only — no backend connected yet.)`
-                        : `Authentication for ${email} is not yet connected in this frontend preview.`}
+                      {`Authentication for ${email} is ready to be connected to Supabase Auth.`}
                     </p>
                     <button
                       type="button"
@@ -198,43 +205,46 @@ export default function DemoModal({
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                    <div>
-                      <label
-                        htmlFor="hireflow-email"
-                        className="block text-xs font-semibold text-on-surface mb-1.5"
-                      >
-                        Work Email
-                      </label>
-                      <input
-                        id="hireflow-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="hr@company.com"
-                        className="w-full rounded-xl border border-border-subtle bg-surface-alt px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-muted/60 focus:border-royal-blue focus:outline-none"
-                      />
-                    </div>
+                  <>
+                    <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                      {isSignUp && (
+                        <div>
+                          <label
+                            htmlFor="hireflow-name"
+                            className="block text-xs font-semibold text-on-surface mb-1.5"
+                          >
+                            Full Name
+                          </label>
+                          <input
+                            id="hireflow-name"
+                            type="text"
+                            required
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder="e.g. Aulia Rahman"
+                            className="w-full rounded-xl border border-border-subtle bg-surface-alt px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-muted/60 focus:border-royal-blue focus:outline-none"
+                          />
+                        </div>
+                      )}
 
-                    {mode === "demo" ? (
                       <div>
                         <label
-                          htmlFor="hireflow-role"
+                          htmlFor="hireflow-email"
                           className="block text-xs font-semibold text-on-surface mb-1.5"
                         >
-                          Sample Hiring Role
+                          Work Email
                         </label>
                         <input
-                          id="hireflow-role"
-                          type="text"
-                          value={role}
-                          onChange={(e) => setRole(e.target.value)}
-                          placeholder="e.g. Frontend Engineer"
+                          id="hireflow-email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="hr@company.com"
                           className="w-full rounded-xl border border-border-subtle bg-surface-alt px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-muted/60 focus:border-royal-blue focus:outline-none"
                         />
                       </div>
-                    ) : (
+
                       <div>
                         <label
                           htmlFor="hireflow-password"
@@ -246,19 +256,39 @@ export default function DemoModal({
                           id="hireflow-password"
                           type="password"
                           required
+                          minLength={6}
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
                           placeholder="••••••••"
                           className="w-full rounded-xl border border-border-subtle bg-surface-alt px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-muted/60 focus:border-royal-blue focus:outline-none"
                         />
                       </div>
-                    )}
+
+                      <button
+                        type="submit"
+                        className="w-full rounded-full bg-primary-accent py-2.5 text-sm font-bold text-on-primary-accent hover:scale-[1.01] active:scale-[0.99] transition-transform cursor-pointer"
+                      >
+                        {isSignUp ? "Create Account →" : "Log In →"}
+                      </button>
+                    </form>
+
+                    {/* Divider + Quick Demo Account */}
+                    <div className="mt-4 flex items-center gap-3">
+                      <span className="h-px flex-1 bg-border-subtle" />
+                      <span className="text-[11px] font-medium text-on-surface-muted">
+                        or
+                      </span>
+                      <span className="h-px flex-1 bg-border-subtle" />
+                    </div>
 
                     <button
-                      type="submit"
-                      className="w-full rounded-full bg-primary-accent py-2.5 text-sm font-bold text-on-primary-accent hover:scale-[1.01] active:scale-[0.99] transition-transform cursor-pointer"
+                      type="button"
+                      onClick={handleDemoAccount}
+                      className="mt-4 w-full rounded-full border border-border-subtle bg-surface-alt py-2.5 text-xs font-bold text-on-surface hover:bg-surface transition-colors cursor-pointer"
                     >
-                      {mode === "demo" ? "Launch Demo Preview →" : "Log In →"}
+                      Continue with Demo Account
                     </button>
-                  </form>
+                  </>
                 )}
               </div>
             )}
