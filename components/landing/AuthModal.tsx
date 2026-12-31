@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import type { ModalMode } from "@/components/landing/Navbar";
 
@@ -15,6 +17,7 @@ export default function AuthModal({
   onClose,
   onSwitchMode,
 }: AuthModalProps) {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,8 +53,9 @@ export default function AuthModal({
   };
 
   const handleDemoAccount = () => {
-    setEmail("demo@hireflow.ai");
-    setSubmitted(true);
+    setSubmitted(false);
+    onClose();
+    router.push("/dashboard");
   };
 
   return (
@@ -196,13 +200,22 @@ export default function AuthModal({
                     <p className="mt-1 text-xs leading-relaxed">
                       {`Authentication for ${email} is ready to be connected to Supabase Auth.`}
                     </p>
-                    <button
-                      type="button"
-                      onClick={handleClose}
-                      className="mt-3 rounded-full bg-on-success-bg px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
-                    >
-                      Back to Home
-                    </button>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <Link
+                        href="/dashboard"
+                        onClick={handleClose}
+                        className="inline-flex items-center justify-center rounded-full bg-primary-accent px-4 py-1.5 text-xs font-bold text-on-primary-accent hover:scale-[1.02] transition-transform"
+                      >
+                        Go to Dashboard →
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={handleClose}
+                        className="rounded-full bg-on-success-bg px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                      >
+                        Back to Home
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
