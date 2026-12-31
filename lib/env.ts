@@ -33,3 +33,32 @@ export function getServerEnv(): ServerEnv {
   cachedEnv = parsed.data;
   return cachedEnv;
 }
+
+const geminiEnvSchema = z.object({
+  GEMINI_API_KEY: z.string().min(1),
+});
+
+export type GeminiEnv = z.infer<typeof geminiEnvSchema>;
+
+let cachedGeminiEnv: GeminiEnv | null = null;
+
+export function getGeminiEnv(): GeminiEnv {
+  if (cachedGeminiEnv) {
+    return cachedGeminiEnv;
+  }
+
+  const parsed = geminiEnvSchema.safeParse({
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+  });
+
+  if (!parsed.success) {
+    const missingKeys = parsed.error.issues
+      .map((issue) => issue.path.join("."))
+      .filter(Boolean)
+      .join(", ");
+    throw new Error(`Invalid Gemini environment variables: ${missingKeys}`);
+  }
+
+  cachedGeminiEnv = parsed.data;
+  return cachedGeminiEnv;
+}
