@@ -10,9 +10,9 @@ interface HeroSectionProps {
 }
 
 const AVATARS = [
-  { src: "/images/avatar-1.jpg", alt: "HR leader portrait 1" },
-  { src: "/images/avatar-2.jpg", alt: "HR leader portrait 2" },
-  { src: "/images/avatar-3.jpg", alt: "HR leader portrait 3" },
+  { src: "/images/avatar1.jpg", alt: "HR leader portrait 1" },
+  { src: "/images/avatar2.jpg", alt: "HR leader portrait 2" },
+  { src: "/images/avatar3.jpg", alt: "HR leader portrait 3" },
 ];
 
 export default function HeroSection({ onOpenModal }: HeroSectionProps) {
@@ -93,7 +93,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
               onClick={() => onOpenModal("demo")}
               className="mt-7 inline-flex items-center gap-3.5 rounded-full bg-primary-accent text-on-primary-accent pl-7 pr-2 py-2 text-[14px] font-bold shadow-[0_10px_24px_-10px_rgba(15,23,42,0.22)] cursor-pointer"
             >
-              <span>Try HR Demo Free</span>
+              <span>Sign up now</span>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-midnight-navy text-on-midnight-navy">
                 <svg
                   width="16"
@@ -187,7 +187,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
               className="relative aspect-[4/3.15] w-full overflow-hidden rounded-[24px] bg-slate-100 shadow-[0_22px_50px_-24px_rgba(15,23,42,0.3)] ring-1 ring-white/80"
             >
               <Image
-                src="/images/hero-recruiter.jpg"
+                src="/images/recruiter.jpg"
                 alt="HR specialist reviewing AI-screened candidates on her laptop in a bright modern office"
                 fill
                 priority

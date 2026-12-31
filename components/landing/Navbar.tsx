@@ -56,7 +56,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             onClick={() => onOpenModal("demo")}
             className="inline-flex items-center justify-center gap-2 bg-primary-accent text-on-primary-accent rounded-full px-5 py-2 text-[13px] font-bold hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer"
           >
-            <span>Sign In / Try Demo</span>
+            <span>Sign Up</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -107,7 +107,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               onClick={() => onOpenModal("demo")}
               className="bg-primary-accent text-on-primary-accent rounded-full px-5 py-2.5 text-sm font-semibold"
             >
-              Sign In / Try Demo →
+              Sign Up →
             </button>
           </div>
         </div>
