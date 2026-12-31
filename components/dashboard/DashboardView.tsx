@@ -81,7 +81,6 @@ export default function DashboardView() {
       category: newCategory,
       status: "Open",
       minScore: parsedScore,
-      minExperience: "Min. 1 Year",
       skills: skills.length > 0 ? skills : ["Communication"],
       cvsUploaded: 0,
       recommended: 0,
