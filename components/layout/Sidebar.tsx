@@ -7,8 +7,7 @@ export type SidebarMenuKey =
   | "dashboard"
   | "jobs"
   | "candidates"
-  | "approval"
-  | "calendar";
+  | "approval";
 
 interface SidebarProps {
   activeMenu: SidebarMenuKey;
@@ -168,29 +167,10 @@ export default function Sidebar({
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
-                <span className="leading-tight">
-                  Approval
-                  <br />
-                  Gate
-                </span>
+                <span className="truncate">Approval Gate</span>
               </span>
-            </Link>
-
-            <Link
-              href="/calendar"
-              onClick={() => setSidebarOpen(false)}
-              className={navItemClass(activeMenu === "calendar")}
-            >
-              <span className="inline-flex items-center gap-2.5 min-w-0">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="2.5" />
-                  <path d="M16 3v4M8 3v4M3 10h18" />
-                </svg>
-                <span className="leading-tight">
-                  Calendar
-                  <br />
-                  Sync
-                </span>
+              <span className="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-warning-bg text-on-warning-bg text-[11px] font-bold tabular-nums shrink-0">
+                {pendingCount}
               </span>
             </Link>
           </nav>
