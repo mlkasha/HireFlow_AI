@@ -1,10 +1,12 @@
-import Sidebar from "@/components/layout/Sidebar";
+import type { Metadata } from "next";
+import CandidatesView from "@/components/candidates/CandidatesView";
 
-export default function CandidatesPlaceholderPage() {
-  return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-surface-alt text-on-surface">
-      <Sidebar activeMenu="candidates" />
-      <main className="flex-1 min-w-0 p-6 lg:p-8" />
-    </div>
-  );
+export const metadata: Metadata = {
+  title: "Candidates — HireFlow AI",
+  description:
+    "All AI-screened applicants across your active job openings.",
+};
+
+export default function CandidatesPage() {
+  return <CandidatesView />;
 }
