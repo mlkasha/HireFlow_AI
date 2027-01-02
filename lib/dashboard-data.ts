@@ -23,6 +23,28 @@ export interface CandidateSkillGap {
   severity: "warning" | "critical";
 }
 
+export interface InterviewSlot {
+  id: string;
+  label: string;
+  recommended?: boolean;
+}
+
+export interface CandidateReviewDetail {
+  id: string;
+  jobId: string;
+  name: string;
+  email: string;
+  initials: string;
+  matchScore: number;
+  recommended: boolean;
+  reasoningSummary: string;
+  matchedSkills: string[];
+  skillGaps: CandidateSkillGap[];
+  interviewQuestions: string[];
+  proposedSlots: InterviewSlot[];
+  cvFileName: string;
+}
+
 export interface RankedCandidate {
   id: string;
   jobId: string;
@@ -136,6 +158,95 @@ export const INITIAL_CANDIDATES: RankedCandidate[] = [
     ],
     status: "Not Recommended",
     recommended: false,
+  },
+];
+
+const DEFAULT_SLOTS: InterviewSlot[] = [
+  {
+    id: "slot-1",
+    label: "Tomorrow, 26 Dec • 10:00 – 10:45 WIB",
+    recommended: true,
+  },
+  {
+    id: "slot-2",
+    label: "Tomorrow, 26 Dec • 14:00 – 14:45 WIB",
+  },
+  {
+    id: "slot-3",
+    label: "Mon, 28 Dec • 10:00 – 10:45 WIB",
+  },
+];
+
+export const CANDIDATE_REVIEWS: CandidateReviewDetail[] = [
+  {
+    id: "cand-1",
+    jobId: "job-1",
+    name: "Raka Pratama",
+    email: "raka.pratama@example.com",
+    initials: "RP",
+    matchScore: 92,
+    recommended: true,
+    reasoningSummary:
+      "Strong hands-on experience with TypeScript, Next.js App Router, and Tailwind CSS across 2 production web apps. Minor gap in automated unit testing.",
+    matchedSkills: ["TypeScript", "Next.js", "Tailwind CSS", "REST API"],
+    skillGaps: [
+      { label: "Unit Testing (Jest/Vitest)", severity: "warning" },
+      { label: "CI/CD Pipeline", severity: "warning" },
+    ],
+    interviewQuestions: [
+      "You listed Next.js App Router in your portfolio—how did you handle server vs. client state management?",
+      "Your CV doesn't mention automated testing. How do you currently ensure your frontend code is bug-free before deployment?",
+      "Walk us through a challenging REST API integration you built and how you handled error states.",
+    ],
+    proposedSlots: DEFAULT_SLOTS,
+    cvFileName: "CV_Raka_Pratama.pdf",
+  },
+  {
+    id: "cand-2",
+    jobId: "job-1",
+    name: "Nadia Putri",
+    email: "nadia.putri@example.com",
+    initials: "NP",
+    matchScore: 84,
+    recommended: true,
+    reasoningSummary:
+      "Consistent delivery of responsive Next.js and Tailwind CSS interfaces with clean component architecture. Should verify authentication and token-refresh handling.",
+    matchedSkills: ["Next.js", "Tailwind CSS", "UI Components", "TypeScript"],
+    skillGaps: [
+      { label: "REST API Auth", severity: "warning" },
+      { label: "Error Monitoring", severity: "warning" },
+    ],
+    interviewQuestions: [
+      "How do you structure authentication flows and protected routes in a Next.js application?",
+      "Tell us about a reusable Tailwind design system component you maintained across multiple pages.",
+      "How would you handle expired API tokens gracefully without disrupting the user's form state?",
+    ],
+    proposedSlots: DEFAULT_SLOTS,
+    cvFileName: "CV_Nadia_Putri.pdf",
+  },
+  {
+    id: "cand-3",
+    jobId: "job-1",
+    name: "Budi Santoso",
+    email: "budi.santoso@example.com",
+    initials: "BS",
+    matchScore: 48,
+    recommended: false,
+    reasoningSummary:
+      "Solid foundation in static HTML/CSS layouts, but lacks required production experience with TypeScript and Next.js App Router.",
+    matchedSkills: ["HTML/CSS", "Responsive Layout"],
+    skillGaps: [
+      { label: "TypeScript", severity: "critical" },
+      { label: "Next.js", severity: "critical" },
+      { label: "REST API", severity: "warning" },
+    ],
+    interviewQuestions: [
+      "What projects have you used to begin learning TypeScript or modern React frameworks?",
+      "How do you approach turning a complex Figma mockup into an accessible, responsive web page?",
+      "Can you walk through how you fetch and render dynamic data from an API using JavaScript?",
+    ],
+    proposedSlots: DEFAULT_SLOTS,
+    cvFileName: "CV_Budi_Santoso.pdf",
   },
 ];
 
